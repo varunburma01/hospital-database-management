@@ -21,4 +21,15 @@ class SchemaTests(unittest.TestCase):
         self.db.execute("INSERT INTO prescription VALUES(1,1,1,'example only')"); self.invalid("INSERT INTO prescription VALUES(2,1,1,'example only')")
     def test_index(self): self.assertIn('appointment_patient_idx', [x[1] for x in self.db.execute('PRAGMA index_list(appointment)')])
     def test_integrity(self): self.assertEqual(self.db.execute('PRAGMA integrity_check').fetchone()[0],'ok')
-if __name__=='__main__': unittest.main(verbosity=2)
+    def test_patient_double_booking(self):
+        self.db.execute("INSERT INTO staff VALUES(99,1,'Example staff','Doctor')")
+        self.invalid("INSERT INTO appointment VALUES(2,1,99,'2027-01-10T09:00','scheduled')")
+    def test_cancelled_slot_reusable(self):
+        self.db.execute("UPDATE appointment SET status='cancelled' WHERE id=1")
+        self.db.execute("INSERT INTO appointment VALUES(2,1,1,'2027-01-10T09:00','scheduled')")
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM appointment WHERE status='scheduled'").fetchone()[0],1)
+    def test_reactivation_conflict(self):
+        self.db.execute("UPDATE appointment SET status='cancelled' WHERE id=1")
+        self.db.execute("INSERT INTO appointment VALUES(2,1,1,'2027-01-10T09:00','scheduled')")
+        self.invalid("UPDATE appointment SET status='scheduled' WHERE id=1")
+if __name__=='__main__' : unittest.main(verbosity=2)

@@ -1,8 +1,8 @@
-# Engineering and reproduction guide
+# Relational integrity and appointment lifecycle
 
-## Architecture
+## Design
 
-Fictional rows → SQLite constraints → reporting queries.
+schema.sql creates seven tables; sample.sql uses fictional records; queries.sql joins normalized entities. The active-slot partial unique indexes constrain both staff and patient for scheduled rows. Cancelled slots can be reused; reactivating a conflicting appointment is rejected by SQLite.
 
 ## Reproduce
 
@@ -21,9 +21,12 @@ docker build -t portfolio-demo .
 docker run --rm portfolio-demo
 ```
 
-## Release gates
+## Evidence and boundaries
 
-- The workflow runs actual tests and builds the container; check Actions for run status. A checked-in workflow does not establish a passing result.
-- Review dependencies and scan for secrets before publishing.
-- Keep private until the repository owner approves public visibility.
-- This AI-assisted demo is not a production deployment or evidence of independent candidate implementation.
+15 local checks cover foreign keys, indexes, status transitions, patient/staff conflicts and integrity. Exact string slots are used; no duration or timezone-overlap model exists.
+
+## Next validation
+
+Test interval overlap, concurrency and rollback in a future transaction-aware service.
+
+See [CI runs](https://github.com/varunburma01/hospital-database-management/actions) for commit-specific test and container status.
