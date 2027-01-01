@@ -1,0 +1,24 @@
+name: Portfolio quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Execute tests and demo
+        run: |
+          python -m unittest -v test_schema
+          python demo.py
+      - name: Validate container build
+        run: docker build -t portfolio-demo .
+      - name: Run container demonstration
+        run: docker run --rm portfolio-demo
