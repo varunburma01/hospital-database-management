@@ -19,3 +19,6 @@ The schema separates department, staff, patient, appointment, medication, prescr
 
 ## Limits
 The demo uses SQLite and a unique staff/time constraint, not a general scheduling engine. It doesn't manage real patients, authentication, encryption, clinical decisions or compliance. Verify actual academic contribution before claiming original authorship.
+
+## Engineering guide
+See [engineering and reproduction guide](ENGINEERING.md) for CI, container usage, and release gates.
