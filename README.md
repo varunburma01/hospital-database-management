@@ -1,6 +1,6 @@
 # Hospital Database Management System
 
-AI-assisted reconstruction of graduate relational database coursework. Original coursework not recovered. Fictional demonstration only, without real patient data or clinical functionality.
+A relational database demonstration inspired by graduate database coursework at Rivier University. The example models departments, staff, appointments, medications and inventory using fictional records only.
 
 ## Data model
 ```mermaid
@@ -18,7 +18,10 @@ The schema separates department, staff, patient, appointment, medication, prescr
 `python -m unittest -v test_schema` requires Python 3 standard library only. `schema.sql` creates seven tables with FK, uniqueness and CHECK constraints and three secondary indexes. `sample.sql` contains fictional records. `queries.sql` includes three reporting queries. See `current_tests.txt` for 12 independently executed software checks, including invalid foreign keys, double booking, duplicate departments, negative inventory, invalid status, duplicate prescriptions and integrity. No throughput benchmark or clinical validation is claimed.
 
 ## Limits
-The demo uses SQLite and a unique staff/time constraint, not a general scheduling engine. It doesn't manage real patients, authentication, encryption, clinical decisions or compliance. Verify actual academic contribution before claiming original authorship.
+The demo uses SQLite and a unique staff/time constraint, not a general scheduling engine. It doesn't manage real patients, authentication, encryption, clinical decisions or compliance.
 
 ## Engineering guide
 See [engineering and reproduction guide](ENGINEERING.md) for CI, container usage, and release gates.
+
+## Coursework provenance
+This repository is an AI-assisted reconstruction inspired by the coursework. The original submission was not recovered, so the current source must not be presented as the original assignment.
