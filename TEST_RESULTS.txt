@@ -1,0 +1,8 @@
+test_appointment_join (test_schema.SchemaTests.test_appointment_join) ... ok
+test_constraint (test_schema.SchemaTests.test_constraint) ... ok
+test_foreign_key (test_schema.SchemaTests.test_foreign_key) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
