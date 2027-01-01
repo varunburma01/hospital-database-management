@@ -1,0 +1,20 @@
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest -v test_schema
+Exit code: 0
+
+test_appointment_join (test_schema.SchemaTests.test_appointment_join) ... ok
+test_bad_status (test_schema.SchemaTests.test_bad_status) ... ok
+test_duplicate_department (test_schema.SchemaTests.test_duplicate_department) ... ok
+test_foreign_keys (test_schema.SchemaTests.test_foreign_keys) ... ok
+test_index (test_schema.SchemaTests.test_index) ... ok
+test_integrity (test_schema.SchemaTests.test_integrity) ... ok
+test_missing_medication (test_schema.SchemaTests.test_missing_medication) ... ok
+test_missing_patient (test_schema.SchemaTests.test_missing_patient) ... ok
+test_missing_staff (test_schema.SchemaTests.test_missing_staff) ... ok
+test_negative_inventory (test_schema.SchemaTests.test_negative_inventory) ... ok
+test_prescription_uniqueness (test_schema.SchemaTests.test_prescription_uniqueness) ... ok
+test_staff_double_booking (test_schema.SchemaTests.test_staff_double_booking) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.030s
+
+OK

@@ -1,2 +1,21 @@
-# hospital-database-management
-Reconstruction of the academic hospital database design; normalized SQL and sample data.
+# Hospital Database Management System
+
+AI-assisted reconstruction of graduate relational database coursework. Original coursework not recovered. Fictional demonstration only, without real patient data or clinical functionality.
+
+## Data model
+```mermaid
+erDiagram
+ DEPARTMENT ||--o{ STAFF : contains
+ STAFF ||--o{ APPOINTMENT : attends
+ PATIENT ||--o{ APPOINTMENT : books
+ APPOINTMENT ||--o{ PRESCRIPTION : has
+ MEDICATION ||--o{ PRESCRIPTION : referenced_by
+ MEDICATION ||--o| INVENTORY : stocks
+```
+The schema separates department, staff, patient, appointment, medication, prescription and inventory. 1NF: atomic attributes; 2NF: attributes depend on their row key; 3NF-oriented: department information stored once and connected by foreign key; medication inventory separated from prescribing. This is an illustrative design, not a comprehensive healthcare data model.
+
+## Reproduce
+`python -m unittest -v test_schema` requires Python 3 standard library only. `schema.sql` creates seven tables with FK, uniqueness and CHECK constraints and three secondary indexes. `sample.sql` contains fictional records. `queries.sql` includes three reporting queries. See `current_tests.txt` for 12 independently executed software checks, including invalid foreign keys, double booking, duplicate departments, negative inventory, invalid status, duplicate prescriptions and integrity. No throughput benchmark or clinical validation is claimed.
+
+## Limits
+The demo uses SQLite and a unique staff/time constraint, not a general scheduling engine. It doesn't manage real patients, authentication, encryption, clinical decisions or compliance. Verify actual academic contribution before claiming original authorship.
