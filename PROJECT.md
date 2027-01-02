@@ -1,6 +1,6 @@
 # Hospital Database Management System
 
-**Status:** New, AI-assisted reconstruction for review; not the original coursework or prior benchmark source. No historical metric is implied.
+**Status:** Separate reconstruction for review; not the original coursework or prior benchmark source. No historical metric is implied.
 
 Reconstructed academic 3NF-oriented relational design using fictional data.
 Department has many staff and patients have many appointments. An appointment references

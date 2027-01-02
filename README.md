@@ -28,3 +28,5 @@ This repository is an AI-assisted reconstruction inspired by the coursework. The
 
 ### January 2027 integrity update
 15 local tests passed after adding active staff/patient slot uniqueness and cancellation/reactivation cases. The older test log is retained as historical evidence.
+
+Personal reproduction and extension tasks: [contribution record](https://github.com/varunburma01/portfolio-project-roadmap/blob/main/CONTRIBUTIONS.md#hospital-database).
